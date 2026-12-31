@@ -1,170 +1,1013 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Z-Z StudyU — Запись</title>
+  <meta name="google-site-verification" content="Nk9e95QdK5yGVEKrVLRUxpIuyu74d-8ontOupSW9p-M">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24150f">
+  <meta name="description" content="Z&Z STUDIO — nails, lashes & brows. Запись на услуги онлайн.">
+  <title>Z&Z STUDIO — Nails · Lashes · Brows</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --ink:#25170f;
+      --brown:#382218;
+      --gold:#c7a77a;
+      --cream:#f7f2eb;
+      --paper:#fffdfa;
+      --muted:#81766c;
+      --line:#e8dfd4;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 540px;
-      margin: 40px auto;
-      padding: 0 16px;
-      background: #faf8f6;
-      color: #1f1b18;
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:"DM Sans",sans-serif;
     }
-    form {
-      display: grid;
-      gap: 12px;
-      background: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      border: 1px solid #e6dfd8;
+
+    a { color:inherit;text-decoration:none; }
+    button,input,select,textarea { font:inherit; }
+
+    .topline {
+      background:var(--ink);
+      color:#e8d8c4;
+      text-align:center;
+      padding:10px 16px;
+      font-size:10px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
     }
-    select, input, button {
-      padding: 10px 12px;
-      font-size: 15px;
-      border-radius: 8px;
-      border: 1px solid #cfc5bc;
+
+    header {
+      height:86px;
+      padding:0 6vw;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:#fffdfa;
+      position:sticky;
+      top:0;
+      z-index:20;
+      border-bottom:1px solid #eee7df;
     }
-    #slots {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
     }
-    .slot-btn {
-      cursor: pointer;
-      background: #f3ede7;
+
+    .brand img {
+      width:67px;
+      height:67px;
+      object-fit:contain;
     }
-    .slot-btn.active {
-      background: #1f1b18;
-      color: #fff;
-      border-color: #1f1b18;
+
+    .brand span {
+      font-family:"Playfair Display",serif;
+      letter-spacing:.24em;
+      font-size:12px;
     }
-    .slot-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+
+    nav {
+      display:flex;
+      gap:34px;
+      align-items:center;
+      font-size:11px;
+      letter-spacing:.15em;
+      text-transform:uppercase;
+      color:#5d5046;
     }
-    button[type="submit"] {
-      background: #1f1b18;
-      color: #fff;
-      cursor: pointer;
+
+    nav a:hover { color:#b18a59; }
+
+    .nav-cta,.btn {
+      background:var(--ink);
+      color:white;
+      padding:14px 22px;
+      border:1px solid var(--ink);
+      font-size:10px;
+      letter-spacing:.17em;
+      text-transform:uppercase;
+      transition:.25s;
+      cursor:pointer;
     }
-    #status {
-      margin: 0;
-      min-height: 20px;
-      font-size: 14px;
+
+    .nav-cta:hover,.btn:hover {
+      background:var(--gold);
+      border-color:var(--gold);
+      color:var(--ink);
+    }
+
+    .menu {
+      display:none;
+      background:none;
+      border:0;
+      font-size:24px;
+    }
+
+    .hero {
+      min-height:650px;
+      background:
+        linear-gradient(90deg,rgba(29,17,11,.88),rgba(29,17,11,.26)),
+        url('assets/hero-beauty-portrait.webp') center 42%/cover;
+      display:flex;
+      align-items:center;
+      padding:80px 10vw;
+      color:white;
+      position:relative;
+    }
+
+    .hero:after {
+      content:"";
+      position:absolute;
+      inset:18px;
+      border:1px solid rgba(220,190,151,.38);
+      pointer-events:none;
+    }
+
+    .hero-copy {
+      max-width:590px;
+      position:relative;
+      z-index:1;
+      animation:rise .9s ease both;
+    }
+
+    .eyebrow {
+      font-size:10px;
+      letter-spacing:.34em;
+      text-transform:uppercase;
+      color:var(--gold);
+    }
+
+    h1,h2,h3 {
+      font-family:"Playfair Display",serif;
+      font-weight:400;
+    }
+
+    h1 {
+      font-size:clamp(52px,7vw,94px);
+      line-height:1.02;
+      margin:22px 0;
+    }
+
+    h1 em {
+      color:#d6bb98;
+      font-style:normal;
+    }
+
+    .hero p {
+      font-size:14px;
+      line-height:1.9;
+      color:#eee2d6;
+      max-width:430px;
+      margin:0 0 32px;
+    }
+
+    .hero .btn {
+      background:#d2b58e;
+      color:#24170f;
+      border-color:#d2b58e;
+    }
+
+    .hero .btn:hover {
+      background:#fff;
+      border-color:#fff;
+    }
+
+    .hero-note {
+      position:absolute;
+      right:10vw;
+      bottom:56px;
+      color:#ead8c0;
+      font-family:"Playfair Display",serif;
+      font-size:13px;
+      letter-spacing:.16em;
+      writing-mode:vertical-rl;
+    }
+
+    section { padding:105px 8vw; }
+
+    .section-head {
+      text-align:center;
+      max-width:650px;
+      margin:0 auto 54px;
+    }
+
+    .section-head .eyebrow { color:#a17a4d; }
+
+    .section-head h2 {
+      font-size:clamp(36px,4vw,54px);
+      margin:13px 0;
+    }
+
+    .section-head p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.8;
+    }
+
+    .services { background:var(--cream); }
+
+    .service-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .service-card {
+      background:#fff;
+      position:relative;
+      overflow:hidden;
+      min-height:390px;
+      display:flex;
+      align-items:flex-end;
+      padding:30px;
+      color:white;
+    }
+
+    .service-card:before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(0deg,rgba(30,17,11,.78),transparent 65%);
+      z-index:1;
+    }
+
+    .service-card img {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .7s;
+    }
+
+    .service-card:hover img { transform:scale(1.06); }
+
+    .service-info { position:relative;z-index:2; }
+
+    .service-info small {
+      font-size:9px;
+      letter-spacing:.24em;
+      color:#e4c8a3;
+    }
+
+    .service-info h3 {
+      font-size:36px;
+      margin:8px 0;
+    }
+
+    .service-info a {
+      font-size:10px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      border-bottom:1px solid #d4b58b;
+      padding-bottom:7px;
+    }
+
+    .about {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8vw;
+      align-items:center;
+    }
+
+    .about-image {
+      height:560px;
+      overflow:hidden;
+    }
+
+    .about-image img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .about-copy h2 {
+      font-size:clamp(38px,4vw,58px);
+      line-height:1.1;
+      margin:15px 0 24px;
+    }
+
+    .about-copy p {
+      font-size:13px;
+      line-height:2;
+      color:var(--muted);
+      max-width:480px;
+    }
+
+    .signature {
+      font-family:"Playfair Display",serif;
+      color:#a17a4d;
+      font-style:italic;
+      font-size:24px;
+      margin-top:28px;
+    }
+
+    .gallery-filters {
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin:-20px auto 34px;
+    }
+
+    .gallery-filter {
+      background:transparent;
+      border:1px solid #d8cabb;
+      color:#6e5b4a;
+      padding:11px 18px;
+      font-size:10px;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .gallery-filter:hover,
+    .gallery-filter.active {
+      background:var(--ink);
+      border-color:var(--ink);
+      color:#fff;
+    }
+
+    .gallery-grid figure[hidden] { display:none; }
+
+    .gallery-grid figure.reveal {
+      opacity:1 !important;
+      transform:none !important;
+    }
+
+    .gallery-grid figure img {
+      display:block;
+      opacity:1;
+      visibility:visible;
+    }
+
+    .gallery { background:#f7f2eb; }
+
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+
+    .gallery-grid figure {
+      margin:0;
+      aspect-ratio:1/1.12;
+      overflow:hidden;
+      background:#e5dbcf;
+    }
+
+    .gallery-grid img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .6s;
+    }
+
+    .gallery-grid figure:hover img { transform:scale(1.06); }
+
+    .booking {
+      background:var(--ink);
+      color:#fff;
+      padding-top:100px;
+      padding-bottom:100px;
+    }
+
+    .booking .section-head p { color:#c4b5a7; }
+    .booking .section-head .eyebrow { color:var(--gold); }
+
+    .booking-wrap {
+      max-width:850px;
+      margin:auto;
+      background:#fffdfa;
+      color:var(--ink);
+      padding:42px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .field {
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .field.full { grid-column:1/-1; }
+
+    .field label {
+      font-size:9px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:#75685d;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      border:1px solid var(--line);
+      background:white;
+      padding:14px;
+      color:var(--ink);
+      outline:none;
+      border-radius:0;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color:var(--gold);
+    }
+
+    .booking-wrap .btn {
+      grid-column:1/-1;
+      margin-top:8px;
+    }
+
+    .fineprint {
+      grid-column:1/-1;
+      font-size:10px;
+      line-height:1.6;
+      color:#8b8076;
+    }
+
+    .prices {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
+    }
+
+    .price-card {
+      border:1px solid var(--line);
+      padding:30px;
+      background:#fff;
+    }
+
+    .price-card h3 {
+      font-size:27px;
+      margin:0 0 20px;
+    }
+
+    .price-row {
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding:13px 0;
+      border-bottom:1px solid var(--line);
+      font-size:12px;
+    }
+
+    .price-row span:last-child {
+      white-space:nowrap;
+      color:#9a754b;
+    }
+
+    footer {
+      background:#1c110c;
+      color:#e8d9c8;
+      padding:60px 8vw 25px;
+    }
+
+    .footer-top {
+      display:flex;
+      justify-content:space-between;
+      gap:30px;
+      align-items:center;
+      padding-bottom:40px;
+      border-bottom:1px solid #4b392c;
+    }
+
+    .footer-logo {
+      font-family:"Playfair Display",serif;
+      font-size:42px;
+      letter-spacing:.18em;
+    }
+
+    .footer-top p {
+      color:#bcae9f;
+      font-size:11px;
+      letter-spacing:.18em;
+    }
+
+    .footer-bottom {
+      display:flex;
+      justify-content:space-between;
+      padding-top:22px;
+      color:#9d8e80;
+      font-size:10px;
+      letter-spacing:.1em;
+    }
+
+    .toast {
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      background:#fffdfa;
+      color:var(--ink);
+      padding:18px 22px;
+      box-shadow:0 10px 40px #0002;
+      border-left:3px solid var(--gold);
+      z-index:50;
+      max-width:340px;
+      display:none;
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    .reveal {
+      opacity:0;
+      transform:translateY(24px);
+      transition:opacity .7s,transform .7s;
+    }
+
+    .reveal.visible {
+      opacity:1;
+      transform:none;
+    }
+
+    @keyframes rise {
+      from { opacity:0;transform:translateY(24px); }
+      to { opacity:1;transform:none; }
+    }
+
+    @media(max-width:850px) {
+      header { height:72px;padding:0 5vw; }
+      .brand img { width:54px;height:54px; }
+      nav { gap:16px; }
+      nav a { font-size:9px; }
+      .nav-cta { padding:11px 13px;font-size:9px; }
+      .hero { min-height:570px;padding:65px 8vw; }
+      .service-grid { grid-template-columns:1fr 1fr; }
+      .service-card { min-height:330px; }
+      .about { gap:35px; }
+      .about-image { height:450px; }
+      .prices { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    }
+
+    @media(max-width:600px) {
+      header { height:68px; }
+      .brand img { width:50px;height:50px; }
+      .brand span { font-size:10px; }
+      .menu { display:block; }
+
+      nav {
+        display:none;
+        position:absolute;
+        top:68px;
+        left:0;
+        right:0;
+        background:#fffdfa;
+        padding:24px;
+        flex-direction:column;
+        align-items:flex-start;
+        border-bottom:1px solid var(--line);
+      }
+
+      nav.open { display:flex; }
+      .nav-cta { display:none; }
+
+      .hero {
+        min-height:600px;
+        background-position:56% center;
+      }
+
+      .hero:after { inset:10px; }
+
+      .hero-note {
+        right:8vw;
+        bottom:30px;
+        font-size:10px;
+      }
+
+      section { padding:75px 6vw; }
+      .section-head { margin-bottom:35px; }
+      .service-grid { grid-template-columns:1fr; }
+      .service-card { min-height:420px; }
+      .about { grid-template-columns:1fr; }
+      .about-image { height:420px;order:2; }
+      .about-copy { order:1; }
+      .gallery-grid { gap:7px; }
+
+      .booking-wrap {
+        padding:24px 18px;
+        grid-template-columns:1fr;
+      }
+
+      .field.full,
+      .booking-wrap .btn,
+      .fineprint { grid-column:1; }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .footer-logo { font-size:34px; }
     }
   </style>
 </head>
+
 <body>
-  <h1>Онлайн-запись</h1>
-  <form id="booking-form">
-    <label>
-      Услуга
-      <select id="service">
-        <option value="brows">Брови (60 мин)</option>
-        <option value="lashes">Ресницы (150 мин)</option>
-        <option value="nails" selected>Ногти (150 мин)</option>
-      </select>
-    </label>
 
-    <label>
-      Дата
-      <input type="date" id="date" required />
-    </label>
+  <div class="topline">
+    Nails · Lashes · Brows — Beauty in every detail
+  </div>
 
-    <div>
-      <div>Доступное время (каждые 2,5 часа)</div>
-      <div id="slots"></div>
+  <header>
+    <a class="brand" href="#home">
+      <img src="assets/logo.webp" alt="Z&Z Studio logo">
+      <span>BEAUTY STUDIO</span>
+    </a>
+
+    <button class="menu" aria-label="Открыть меню"
+      onclick="document.querySelector('nav').classList.toggle('open')">
+      ☰
+    </button>
+
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#about">О студии</a>
+      <a href="#gallery">Работы</a>
+      <a href="#prices">Прайс</a>
+    </nav>
+
+    <a class="nav-cta" href="#booking">Записаться</a>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">Z&Z Studio · Beauty space</div>
+        <h1>Красота<br><em>в каждой</em> детали.</h1>
+        <p>
+          Маникюр, ресницы и брови — бережный подход,
+          внимание к деталям и эстетика, которая подчёркивает именно тебя.
+        </p>
+        <a class="btn" href="#booking">Записаться онлайн ↗</a>
+      </div>
+      <div class="hero-note">NAILS · LASHES · BROWS</div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-head reveal">
+        <div class="eyebrow">Our services</div>
+        <h2>Услуги студии</h2>
+        <p>Выбери направление — мы позаботимся о деталях.</p>
+      </div>
+      <div class="service-grid"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-image reveal">
+        <img src="assets/nails-03.jpg" alt="Работа мастера Z&Z Studio">
+      </div>
+      <div class="about-copy reveal">
+        <div class="eyebrow">The studio</div>
+        <h2>Твоя красота.<br>Наше внимание.</h2>
+        <p>
+          Z&Z STUDIO — пространство, где важна каждая деталь.
+          Здесь встречаются аккуратная работа, эстетика и забота
+          о твоём комфорте. Выбери свою услугу и забронируй
+          удобное время онлайн.
+        </p>
+        <div class="signature">Z&Z Studio</div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="section-head reveal">
+        <div class="eyebrow">Portfolio</div>
+        <h2>Работы студии</h2>
+        <p>Немного вдохновения из нашей галереи.</p>
+      </div>
+
+      <div class="gallery-filters" role="group" aria-label="Фильтр работ">
+        <button class="gallery-filter active" type="button"
+          data-filter="all" aria-pressed="true">Все работы</button>
+        <button class="gallery-filter" type="button"
+          data-filter="nails" aria-pressed="false">Маникюр</button>
+        <button class="gallery-filter" type="button"
+          data-filter="lashes" aria-pressed="false">Ресницы</button>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="reveal" data-category="nails">
+          <img src="assets/nails-new-01.webp" alt="Бордовый маникюр с нюдовыми акцентами">
+        </figure>
+
+        <figure class="reveal" data-category="nails">
+          <img src="assets/nails-new-02.webp" alt="Красный миндалевидный маникюр">
+        </figure>
+
+        <figure class="reveal" data-category="nails">
+          <img src="assets/nails-new-03.webp" alt="Нежный нюдовый маникюр с дизайном">
+        </figure>
+
+        <figure class="reveal" data-category="nails">
+          <img src="assets/nails-new-04.webp" alt="Тёмно-синий маникюр">
+        </figure>
+
+        <figure class="reveal" data-category="nails">
+          <img src="assets/nails-new-05.webp" alt="Французский маникюр">
+        </figure>
+
+        <figure class="reveal" data-category="lashes">
+          <img src="assets/new-work-05-lashes.jpg" alt="Работа с ресницами">
+        </figure>
+
+        <figure class="reveal" data-category="nails">
+          <img src="assets/new-work-08-nails.jpg" alt="Красный маникюр">
+        </figure>
+
+        <figure class="reveal" data-category="nails">
+          <img src="assets/new-work-10-nails.jpg" alt="Нюдовый маникюр">
+        </figure>
+
+        <figure class="reveal" data-category="lashes">
+          <img src="assets/lashes-before-after-01.webp" alt="Ресницы до и после — работа 1">
+        </figure>
+
+        <figure class="reveal" data-category="lashes">
+          <img src="assets/lashes-before-after-02.webp" alt="Ресницы до и после — работа 2">
+        </figure>
+
+        <figure class="reveal" data-category="lashes">
+          <img src="assets/lashes-before-after-03.webp" alt="Ресницы до и после — работа 3">
+        </figure>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="section-head reveal">
+        <div class="eyebrow">Price list</div>
+        <h2>Прайс-лист</h2>
+        <p>
+          Стоимость и длительность услуг уточняются у студии.
+          Ниже — шаблон для заполнения актуальными ценами.
+        </p>
+      </div>
+
+      <div class="prices">
+        <div class="price-card reveal">
+          <h3>Nails</h3>
+          <div class="price-row"><span>Маникюр</span><span>Уточнить</span></div>
+          <div class="price-row"><span>Маникюр + покрытие</span><span>Уточнить</span></div>
+          <div class="price-row"><span>Снятие покрытия</span><span>Уточнить</span></div>
+          <div class="price-row"><span>Дизайн</span><span>Уточнить</span></div>
+        </div>
+
+        <div class="price-card reveal">
+          <h3>Lashes</h3>
+          <div class="price-row"><span>Наращивание ресниц</span><span>Уточнить</span></div>
+          <div class="price-row"><span>Коррекция</span><span>Уточнить</span></div>
+          <div class="price-row"><span>Снятие</span><span>Уточнить</span></div>
+          <div class="price-row"><span>Ламинирование</span><span>Уточнить</span></div>
+        </div>
+
+        <div class="price-card reveal">
+          <h3>Brows</h3>
+          <div class="price-row"><span>Коррекция бровей</span><span>Уточнить</span></div>
+          <div class="price-row"><span>Окрашивание</span><span>Уточнить</span></div>
+          <div class="price-row"><span>Комплекс</span><span>Уточнить</span></div>
+          <div class="price-row"><span>Ламинирование</span><span>Уточнить</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="section-head reveal">
+        <div class="eyebrow">Appointment</div>
+        <h2>Запишись к нам</h2>
+        <p>
+          Выбери услугу и удобное время.
+          Мы свяжемся с тобой для подтверждения записи.
+        </p>
+      </div>
+
+      <form class="booking-wrap reveal" id="bookingForm">
+
+        <div class="field">
+          <label for="service">Услуга</label>
+          <select id="service" required>
+            <option value="">Выбери услугу</option>
+            <option>Маникюр</option>
+            <option>Маникюр + покрытие</option>
+            <option>Наращивание ресниц</option>
+            <option>Коррекция ресниц</option>
+            <option>Оформление бровей</option>
+            <option>Ламинирование бровей</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="master">Мастер</label>
+          <select id="master">
+            <option>Любой свободный мастер</option>
+            <option>Мастер 1</option>
+            <option>Мастер 2</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="date">Желаемая дата</label>
+          <input id="date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="time">Желаемое время</label>
+          <select id="time" required>
+            <option value="">Выбери время</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>12:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+            <option>18:00</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="name">Твоё имя</label>
+          <input id="name" placeholder="Как к тебе обращаться?" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" type="tel" placeholder="+1 ..." required>
+        </div>
+
+        <div class="field full">
+          <label for="comment">Комментарий (необязательно)</label>
+          <textarea id="comment" rows="3"
+            placeholder="Пожелания к записи..."></textarea>
+        </div>
+
+        <button class="btn" type="submit">
+          Отправить заявку на запись ↗
+        </button>
+
+        <div class="fineprint">
+          Заявка отправится студии автоматически. Страница останется открытой.
+        </div>
+
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Z&Z STUDIO</div>
+        <p>NAILS · LASHES · BROWS</p>
+      </div>
+      <a class="btn" href="#booking">Онлайн-запись ↗</a>
     </div>
 
-    <input type="text" id="clientName" placeholder="Ваше имя" required />
-    <input type="tel" id="phone" placeholder="Телефон" required />
-    <button type="submit">Записаться</button>
-    <p id="status"></p>
-  </form>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Z&Z STUDIO</span>
+      <span>BEAUTY IN EVERY DETAIL</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
 
   <script>
-    const form = document.getElementById('booking-form');
-    const serviceEl = document.getElementById('service');
-    const dateEl = document.getElementById('date');
-    const slotsEl = document.getElementById('slots');
-    const statusEl = document.getElementById('status');
+    const dateInput = document.getElementById('date');
 
-    let selectedStartTime = null;
-    dateEl.value = new Date().toISOString().slice(0, 10);
+    const today = new Date();
+    dateInput.min = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
 
-    async function loadSlots() {
-      selectedStartTime = null;
-      statusEl.textContent = '';
-      slotsEl.textContent = 'Загрузка...';
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
 
-      const params = new URLSearchParams({
-        date: dateEl.value,
-        serviceId: serviceEl.value,
+    document.querySelectorAll('[data-service]').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('service').value =
+          link.dataset.service;
       });
-
-      const res = await fetch(`/api/slots?${params}`);
-      const data = await res.json();
-
-      slotsEl.innerHTML = '';
-      if (!res.ok || !Array.isArray(data.slots) || data.slots.length === 0) {
-        slotsEl.textContent = data.error || 'Нет доступных слотов на этот день';
-        return;
-      }
-
-      data.slots.forEach((slot) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'slot-btn';
-        btn.textContent = `${slot.startTime}–${slot.endTime}`;
-        btn.disabled = !slot.available;
-        btn.addEventListener('click', () => {
-          selectedStartTime = slot.startTime;
-          [...slotsEl.children].forEach((el) => el.classList.remove('active'));
-          btn.classList.add('active');
-        });
-        slotsEl.appendChild(btn);
-      });
-    }
-
-    serviceEl.addEventListener('change', loadSlots);
-    dateEl.addEventListener('change', loadSlots);
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!selectedStartTime) {
-        statusEl.textContent = 'Сначала выберите свободный слот';
-        return;
-      }
-
-      const res = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          date: dateEl.value,
-          startTime: selectedStartTime,
-          serviceId: serviceEl.value,
-          clientName: document.getElementById('clientName').value,
-          phone: document.getElementById('phone').value,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        statusEl.textContent = data.error || 'Ошибка при записи';
-        loadSlots();
-        return;
-      }
-
-      statusEl.textContent = `Запись подтверждена: ${data.booking.date} ${data.booking.startTime}–${data.booking.endTime}`;
-      form.reset();
-      dateEl.value = data.booking.date;
-      loadSlots();
     });
 
-    loadSlots();
+    // Фильтры галереи
+    document.querySelectorAll('.gallery-filter').forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+
+        document.querySelectorAll('.gallery-filter').forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+
+        document.querySelectorAll('.gallery-grid figure').forEach(card => {
+          card.hidden =
+            filter !== 'all' && card.dataset.category !== filter;
+
+          if (!card.hidden) {
+            card.classList.add('visible');
+          }
+        });
+      });
+    });
+
+    // Анимация появления
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Отправка заявки
+    document.getElementById('bookingForm').addEventListener(
+      'submit', async e => {
+
+        e.preventDefault();
+
+        const form = e.currentTarget;
+        const submitButton =
+          form.querySelector('button[type="submit"]');
+        const toast = document.getElementById('toast');
+
+        const booking = {
+          service: document.getElementById('service').value,
+          master: document.getElementById('master').value,
+          date: dateInput.value,
+          time: document.getElementById('time').value,
+          name: document.getElementById('name').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          comment: document.getElementById('comment').value.trim()
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Отправляем…';
+
+        toast.style.display = 'block';
+        toast.textContent = 'Отправляем заявку студии…';
+
+        try {
+          const response = await fetch('/api/booking', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(booking)
+          });
+
+          const result = await response.json().catch(() => ({}));
+
+          if (!response.ok) {
+            throw new Error(
+              result.error || 'Не удалось отправить заявку.'
+            );
+          }
+
+          toast.textContent =
+            'Спасибо! Заявка отправлена в Z&Z STUDIO. Мы свяжемся с тобой для подтверждения.';
+
+          form.reset();
+
+          dateInput.min = new Date(
+            Date.now() - new Date().getTimezoneOffset() * 60000
+          ).toISOString().slice(0, 10);
+
+        } catch (error) {
+          toast.textContent =
+            'Не удалось отправить заявку. Попробуй ещё раз позже или напиши нам в Instagram.';
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent =
+            'Отправить заявку на запись ↗';
+        }
+      }
+    );
   </script>
+
 </body>
 </html>
